@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   keywords: [
     "금란지교",
     "실무 꿀템",
-    "1인 셀러 꿀템",
+    "온라인 셀러 꿀템",
     "추천 꿀템 TOP 3",
     "네이버 블로그",
     "최저가 링크",

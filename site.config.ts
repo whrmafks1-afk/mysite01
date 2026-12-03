@@ -12,6 +12,9 @@ import type { Item } from "@/lib/types";
 export const BLOG_URL = "https://blog.naver.com/geumran01";
 export const SMARTSTORE_URL = "https://smartstore.naver.com/whrmafks01";
 
+/* 무료 사주 운세 페이지 주소 (public/saju/index.html · next.config.ts 의 rewrite 로 연결) */
+export const SAJU_PATH = "/saju";
+
 export type ChannelKey = "blog" | "youtube" | "instagram" | "threads" | "tiktok" | "smartstore";
 
 export type Channel = {
@@ -52,6 +55,7 @@ export const siteConfig = {
   /* 상단 메뉴 (href 의 #이름 은 아래 섹션의 id 와 같아야 해당 위치로 이동) */
   nav: [
     { label: "꿀템 시리즈", href: "#series" },
+    { label: "사주 운세", href: SAJU_PATH },
     { label: "공식 채널", href: "#channels" },
     { label: "소개", href: "#about" },
   ],
@@ -89,7 +93,7 @@ export const siteConfig = {
     eyebrow: "Naver Blog · 꿀템 최저가 아카이브",
     title: "추천 꿀템과 최저가,\n한 번에 모아보기",
     description:
-      "1인 셀러가 실제로 써 본 실무 꿀템 TOP 3.\n사용기·시연 영상·최저가 링크까지 블로그 한 곳에 모았습니다.",
+      "온라인 셀러가 실제로 써 본 실무 꿀템 TOP 3.\n사용기·시연 영상·최저가 링크까지 블로그 한 곳에 모았습니다.",
     primaryCta: { label: "추천 꿀템 · 최저가 모아보기", href: BLOG_URL },
     secondaryCta: { label: "스마트스토어 둘러보기", href: SMARTSTORE_URL },
     /* 오른쪽 보라 구슬 위에 떠 있는 작은 카드 2개 */
@@ -174,6 +178,32 @@ export const siteConfig = {
         href: "https://blog.naver.com/geumran01/224472568728",
       },
     ] satisfies SeriesItem[],
+  },
+
+  /* 무료 사주 운세 — public/saju/index.html 페이지로 이동하는 안내 블록 */
+  saju: {
+    eyebrow: "Free Reading",
+    title: "🔮 무료 사주 운세",
+    description:
+      "생년월일과 태어난 시간만 넣으면 나를 읽는 여덟 글자가 나옵니다.\n사주 원국과 오행의 균형, 타고난 기질, 올해의 흐름을 한 장에 담았습니다.",
+    points: [
+      {
+        title: "여덟 글자 원국",
+        description: "년·월·일·시 네 기둥과 오행의 균형을 보기 쉽게 정리합니다.",
+      },
+      {
+        title: "타고난 기질",
+        description: "일간을 중심으로 성향과 강점, 조심할 점을 풀어 드립니다.",
+      },
+      {
+        title: "올해의 흐름",
+        description: "2026년 병오년 기준으로 밀어붙일 때와 쉬어 갈 때를 짚어 드립니다.",
+      },
+    ],
+    ctaLabel: "무료로 사주 보기",
+    badge: "가입 없이 · 결제 없이",
+    note:
+      "입력한 생년월일과 태어난 시간은 결과를 그 자리에서 계산하는 데만 쓰고, 서버로 보내거나 저장하지 않습니다.",
   },
 
   /* 공식 채널 목록 (블로그가 맨 앞 · 메인) */

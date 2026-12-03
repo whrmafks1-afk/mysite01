@@ -14,6 +14,11 @@ const nextConfig: NextConfig = {
       bodySizeLimit: "5mb",
     },
   },
+  /* 무료 사주 운세 페이지는 public/saju/index.html 한 장짜리 HTML입니다.
+     /saju 로 들어와도 그 파일이 바로 열리도록 주소를 이어 줍니다. */
+  async rewrites() {
+    return [{ source: "/saju", destination: "/saju/index.html" }];
+  },
 };
 
 export default nextConfig;
