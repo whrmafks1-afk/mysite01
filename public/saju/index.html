@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#FAF6EE" />
 <title>금란지교 사주 운세</title>
-<meta name="description" content="생년월일과 태어난 시간으로 보는 나의 여덟 글자. 사주 원국·오행 균형·타고난 기질·올해의 운세를 한 장에 담았습니다." />
+<meta name="description" content="생년월일과 태어난 시간으로 보는 나의 여덟 글자. 사주 원국·오행 균형·타고난 기질과 함께 2026년부터 2029년까지 네 해의 세운을 한 장에 담았습니다." />
 <meta property="og:title" content="사주 풀이 | 금란지교" />
-<meta property="og:description" content="생년월일시로 읽는 나의 여덟 글자 — 사주 원국과 오행, 기질과 올해의 운세." />
+<meta property="og:description" content="생년월일시로 읽는 나의 여덟 글자 — 사주 원국과 오행, 기질과 2026~2029년 세운(병오·정미·무신·기유)." />
 <meta property="og:type" content="website" />
 <style>
   :root{
@@ -84,6 +84,26 @@
   .body-text{font-size:17px;line-height:1.9;color:var(--ink-soft);margin:0 0 14px}
   .body-text:last-child{margin-bottom:0}
   .body-text strong{color:var(--ink);font-weight:700}
+
+  /* ── 세운(연도 탭) ── */
+  .year-card{background:linear-gradient(180deg,#FFFBEF 0%,var(--card) 42%);border-color:rgba(198,146,44,.5)}
+  .year-badge{
+    display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:900;letter-spacing:.1em;
+    color:#6F520C;background:var(--gold-soft);border-radius:99px;padding:3px 11px;margin:0 0 10px
+  }
+  .year-tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px;margin:0 0 18px}
+  .year-tab{
+    display:flex;flex-direction:column;align-items:center;gap:1px;padding:11px 6px;
+    border:1.5px solid var(--line);border-radius:13px;background:#FFFDF9;cursor:pointer;
+    font-family:var(--sans);font-size:17px;font-weight:800;color:var(--ink-soft);line-height:1.3;
+    transition:all .16s ease
+  }
+  .year-tab small{font-size:12.5px;font-weight:800;color:var(--muted);letter-spacing:.06em}
+  .year-tab[aria-selected=true]{
+    background:var(--ink);border-color:var(--ink);color:#FBF6EA;box-shadow:0 8px 18px -12px rgba(30,36,33,.9)
+  }
+  .year-tab[aria-selected=true] small{color:#E7DDBF}
+  .year-tab:active{transform:translateY(1px)}
 
   /* ── 입력 폼 ── */
   .form-card{border-color:rgba(198,146,44,.42);position:relative}
@@ -295,7 +315,7 @@
     <div class="seal" aria-hidden="true"><span>金蘭</span></div>
     <p class="eyebrow">금란지교</p>
     <h1>나를 읽는 <em>여덟 글자</em></h1>
-    <p class="lede">생년월일과 태어난 시간만 있으면, 사주 원국과 오행의 균형, 타고난 기질과 올해의 흐름을 한 장에 담아 드립니다.</p>
+    <p class="lede">생년월일과 태어난 시간만 있으면, 사주 원국과 오행의 균형, 타고난 기질과 함께 올해부터 2029년까지 네 해의 흐름을 한 장에 담아 드립니다.</p>
   </header>
 
   <!-- ── 입력 ── -->
@@ -657,6 +677,9 @@ const PROFILES = {
     ],
     wealth:'돈은 “내 이름으로 무언가를 세우는” 방식으로 모이는 편입니다. 시키는 일을 반복하기보다 자기 판단으로 밀고 나갈 수 있는 일에서 성과가 커져요. 다만 자존심 때문에 손해를 감수하는 일이 있으니, 계약과 숫자는 한 번 더 확인하는 습관이 재물을 지켜 줍니다.',
     year:'2026년은 병오년, 갑목에게는 <strong>표현하고 펼치는 해</strong>입니다. 그동안 준비만 해 둔 일을 세상에 내놓기 좋은 때라, 새 가게·새 콘텐츠·새 제안처럼 남에게 보여 주는 일에서 기회가 열려요. 다만 말이 앞서 나가기 쉬운 해이니 조건과 약속은 글로 남겨 두세요.',
+    year2027:'2027년은 정미년, 갑목에게는 <strong>표현이 실속이 되는 해</strong>입니다. 마음속에만 두었던 생각과 재주를 밖으로 꺼내 놓으면, 그것이 손에 잡히는 결실로 이어집니다. 다만 말이 세게 나가기 쉬운 해이니, 옳은 말도 한 박자 부드럽게 건네면 사람과 돈이 함께 남습니다.',
+    year2028:'2028년은 무신년, 갑목에게는 <strong>크게 벌이고 크게 지키는 해</strong>입니다. 바깥으로 나가 일을 키우는 힘이 붙어 새 거래와 새 판로가 열리지만, 그만큼 책임과 압박도 함께 따릅니다. 벌어들인 것을 혼자 다 지려 하지 말고 든든한 사람과 나누면 한 해가 든든하게 남습니다.',
+    year2029:'2029년은 기유년, 갑목에게는 <strong>뿌려 둔 것이 열매가 되는 해</strong>입니다. 그동안 성실히 가꾼 일에서 안정된 수입과 분명한 자리가 열매처럼 따라옵니다. 셈이 밝아지는 해이니, 번 만큼 제대로 남겨 두면 다음 몇 해가 훨씬 편안합니다.',
     luck:{ color:'연초록', hex:'#6E8F5B', dir:'동쪽', num:'3 · 8' },
     letter:'당신은 서두르지 않아도 제 속도로 자라는 사람입니다. 곁에 있는 사람들이 당신을 믿는 건 재주 때문이 아니라, 약속을 지키는 태도 때문이에요. 올해는 조금 더 나를 드러내 보세요. 준비된 사람이 나서면 세상은 생각보다 반갑게 받아 줍니다. 잘 자라고 있는지 스스로를 너무 자주 들여다보지 않아도 괜찮아요. 나무는 계절을 믿고 자랍니다.'
   },
@@ -671,6 +694,9 @@ const PROFILES = {
     ],
     wealth:'돈은 관계와 협업, 서비스에서 따라오는 편입니다. 혼자 크게 벌기보다 좋은 사람들과 오래 일할 때 수입이 안정돼요. 작은 이익을 꾸준히 쌓는 방식이 체질에 맞으니, 급하게 큰돈을 노리는 자리는 피하는 게 좋습니다.',
     year:'2026년은 병오년, 을목에게는 <strong>재주를 드러내는 해</strong>입니다. 글·말·콘텐츠처럼 나를 보여 주는 일이 잘 풀리고, 그동안 쌓아 온 섬세함이 인정받기 시작해요. 다만 기분 따라 쓰는 돈이 늘기 쉬우니 지출은 미리 정해 두세요.',
+    year2027:'2027년은 정미년, 을목에게는 <strong>재주가 밥이 되는 해</strong>입니다. 섬세하게 쌓아 온 솜씨가 편안한 자리에서 인정받고, 좋아하는 일이 생활의 든든한 바탕이 됩니다. 몸을 혹사하지 않도록 쉬는 시간을 정해 두면 그 흐름이 오래갑니다.',
+    year2028:'2028년은 무신년, 을목에게는 <strong>착실함이 자리로 굳는 해</strong>입니다. 꾸준히 해 온 일에 안정된 수입과 분명한 역할이 따라붙고, 주변에서도 믿고 맡깁니다. 몸을 너무 앞세우지 말고 때로는 한발 물러서 쉬면 그 자리가 오래갑니다.',
+    year2029:'2029년은 기유년, 을목에게는 <strong>작은 씨앗이 넓게 퍼지는 해</strong>입니다. 꾸준히 쌓아 온 신뢰가 예상하지 못한 곳에서 소득과 새 인연으로 돌아옵니다. 다만 벌리는 만큼 압박도 생기니, 힘들 때는 혼자 감당하지 말고 도움을 나눠 받으세요.',
     luck:{ color:'청록', hex:'#4E8C86', dir:'동남쪽', num:'3 · 4' },
     letter:'당신의 부드러움은 약함이 아니라 오래 견디는 힘입니다. 세게 밀지 않아도 원하는 자리에 닿는 사람이에요. 올해는 “이 정도면 됐지” 하고 넘겼던 재능을 한 번쯤 크게 펼쳐 보세요. 당신이 생각하는 것보다 사람들은 당신을 좋게 보고 있습니다. 겨울에도 잎을 남기는 풀처럼, 당신은 조용히 이겨 냅니다.'
   },
@@ -685,6 +711,9 @@ const PROFILES = {
     ],
     wealth:'돈은 사람을 통해 들어오는 편입니다. 나를 아는 사람이 일을 가져다주고, 그 일이 다시 사람을 불러요. 크게 벌고 크게 쓰는 흐름이라 통장을 나눠 두면 훨씬 안정됩니다. 남에게 잘 보이려는 씀씀이만 조금 줄이면 든든해져요.',
     year:'2026년은 병오년, 병화에게는 <strong>동료가 늘어나는 해</strong>입니다. 힘을 합칠 사람이 나타나고 함께하는 일이 커집니다. 다만 혼자 다 해내려 하면 열에 지치기 쉬우니, 일을 나누고 “고맙다”는 말을 아끼지 마세요.',
+    year2027:'2027년은 정미년, 병화에게는 <strong>함께 펼치는 해</strong>입니다. 나와 비슷한 열정을 가진 사람이 곁에 나타나 서로를 밀어 주고, 그 힘으로 새 일이 무르익습니다. 다만 나눌 몫과 가질 몫을 처음부터 분명히 해 두어야 뒤탈이 없습니다.',
+    year2028:'2028년은 무신년, 병화에게는 <strong>아이디어가 돈이 되는 해</strong>입니다. 좋아서 만들고 나눈 것이 예상보다 큰 이익으로 돌아오고, 편하게 풀어낸 이야기가 사람을 부릅니다. 다만 벌리는 데만 마음을 쓰지 말고 통장을 나눠 두면 남는 것이 확실해집니다.',
+    year2029:'2029년은 기유년, 병화에게는 <strong>말과 재주가 값이 되는 해</strong>입니다. 솔직하게 풀어낸 생각이 사람에게 닿아 일과 수입으로 이어지고, 새로 시작한 자리에서도 금세 눈에 띕니다. 말이 앞서 일을 어긋내지 않도록 조건과 약속은 글로 남겨 두세요.',
     luck:{ color:'주홍', hex:'#C0422C', dir:'남쪽', num:'2 · 7' },
     letter:'당신이 있는 자리는 왜인지 덜 추워집니다. 그건 당신이 애써서가 아니라, 타고난 온기 때문이에요. 올해는 그 빛을 남에게만 쓰지 말고 자기 자신에게도 조금 돌려 주세요. 쉬는 것도 당신에게는 꼭 필요한 일입니다. 해는 지고 다시 뜨지만, 사람은 그러지 못하니까요.'
   },
@@ -699,6 +728,9 @@ const PROFILES = {
     ],
     wealth:'전문성과 기술, 콘텐츠에서 돈이 됩니다. 크게 벌기보다 신뢰를 쌓아 조금씩 올라가는 방식이 잘 맞아요. 손님이 다시 찾아오는 이유가 곧 당신의 수입이니, 단골과 후기를 소중히 여기면 재물이 따라옵니다.',
     year:'2026년은 병오년, 정화에게는 <strong>내실을 다지는 해</strong>입니다. 겉으로 드러나는 성과보다 안을 단단히 하는 일이 오래 갑니다. 지출과 경쟁이 늘 수 있으니, 남과 비교하는 마음을 내려놓으면 오히려 편안한 한 해가 됩니다.',
+    year2027:'2027년은 정미년, 정화에게는 <strong>내 자리를 세우는 해</strong>입니다. 그동안 곁을 비추기만 하던 빛을 이제 나를 위해 쓸 수 있어, 내 이름으로 하는 일이 조금씩 모습을 드러냅니다. 서두르지 말고 한 걸음씩 밟아 가면 그 빛이 오래갑니다.',
+    year2028:'2028년은 무신년, 정화에게는 <strong>재주를 값으로 바꾸는 해</strong>입니다. 그동안 조용히 다듬어 온 솜씨를 세상에 내놓으면, 알아보는 사람과 정당한 대가가 따라옵니다. 남과 견주느라 기운을 빼지 말고 내 속도로 한 우물을 파면 그 값이 오래갑니다.',
+    year2029:'2029년은 기유년, 정화에게는 <strong>편안한 솜씨가 들이 되는 해</strong>입니다. 좋아서 손에 익힌 것이 소득으로 이어지고, 조용히 돌본 사람들이 다시 찾아옵니다. 남과 견주지 말고 내 리듬대로 하면 재물도 마음도 넉넉해집니다.',
     luck:{ color:'자주', hex:'#8A4A6B', dir:'남쪽', num:'2 · 7' },
     letter:'당신은 큰 소리로 말하지 않아도 사람을 움직이는 사람입니다. 누군가의 힘든 시기에 곁을 지켜 준 기억이 당신을 지금의 당신으로 만들었어요. 올해는 그 다정함의 방향을 한 번만 나에게로 돌려 보세요. 촛불도 심지를 돌봐야 오래 탑니다.'
   },
@@ -713,6 +745,9 @@ const PROFILES = {
     ],
     wealth:'부동산·실물처럼 오래 가는 자산과 잘 맞습니다. 급하게 불리는 돈보다 시간이 지나며 쌓이는 구조가 안전해요. 다만 고집이 세어 판단이 늦어질 수 있으니, 손절과 시작의 기준을 미리 정해 두면 재물이 새지 않습니다.',
     year:'2026년은 병오년, 무토에게는 <strong>생각이 깊어지는 해</strong>입니다. 배우고 정리하며 다음 단계를 준비하기 좋습니다. 다만 이리저리 재다가 때를 놓치기 쉬운 해이니, 작은 결정부터 오늘 안에 끝내는 연습을 해 보세요.',
+    year2027:'2027년은 정미년, 무토에게는 <strong>배움이 산이 되는 해</strong>입니다. 좋은 스승과 든든한 사람을 만나 오래 미뤄 둔 공부나 자격에 다시 손을 대기 좋습니다. 혼자의 고집을 조금 내려놓고 물어보는 만큼 산이 더 높아집니다.',
+    year2028:'2028년은 무신년, 무토에게는 <strong>내 힘을 시험하는 해</strong>입니다. 곁에 나와 비슷한 사람이 늘어 서로 견주게 되지만, 그 안에서 내 몫을 해내면 오히려 단단해집니다. 고집을 조금만 눅이고 남의 말을 들어보면 일이 한결 수월해집니다.',
+    year2029:'2029년은 기유년, 무토에게는 <strong>나누는 사이에서 자라는 해</strong>입니다. 가까운 사람과 재물이 오가는 일이 생기지만, 넉넉히 품어 주는 만큼 내 자리도 단단해집니다. 다만 고집으로 밀어붙이면 사람이 떠나니, 한 번씩 물어보는 여유가 필요합니다.',
     luck:{ color:'황토', hex:'#A9813F', dir:'중앙·집 안 가운데', num:'5 · 0' },
     letter:'당신은 앞에 나서기보다 뒤에서 받치는 쪽이었습니다. 그래서 아무도 모르지만, 많은 것이 당신 덕에 무너지지 않았어요. 올해는 꼭 한 번, “나도 해 보고 싶다”는 말을 입 밖에 내 보세요. 산도 움직일 때는 움직입니다. 그리고 그걸 기다리는 사람이 꼭 있습니다.'
   },
@@ -727,6 +762,9 @@ const PROFILES = {
     ],
     wealth:'생활과 맞닿은 일에서 돈이 됩니다. 장바구니에 담기는 물건, 매일 쓰는 물건처럼 가까운 것을 다루는 일이 잘 맞아요. 작은 이익을 꾸준히 쌓는 방식이 체질이고, 그게 쌓이면 꽤 큰 밭이 됩니다.',
     year:'2026년은 병오년, 기토에게는 <strong>도움과 배움이 오는 해</strong>입니다. 나를 아끼는 사람, 나를 가르쳐 주는 사람이 나타납니다. 문서·공부·자격처럼 기초를 다지는 일에 좋은 때이니, 배움에 시간을 내 보세요.',
+    year2027:'2027년은 정미년, 기토에게는 <strong>남다른 공부가 값이 되는 해</strong>입니다. 남들이 잘 다루지 않는 기술과 분야에 마음이 끌리고, 그 깊이가 조용히 인정받습니다. 내 밭을 돌보듯 자기 몫을 챙기는 연습을 하면 마음도 살림도 넉넉해집니다.',
+    year2028:'2028년은 무신년, 기토에게는 <strong>나누고 다지는 해</strong>입니다. 가까운 사람과 재물이 오가는 일이 생기니, 셈을 미리 분명히 해 두는 것이 서로를 지키는 길입니다. 사람을 챙기되 내 살림의 몫은 끝까지 챙기세요.',
+    year2029:'2029년은 기유년, 기토에게는 <strong>내 살림을 돌보는 해</strong>입니다. 나와 비슷한 처지의 사람이 곁에 나타나 서로 견주게 되고, 그 안에서 내 몫을 챙기는 법을 배우게 됩니다. 해 온 일을 한 번은 드러내 보세요. 기르기만 하던 밭에 이름이 붙는 해입니다.',
     luck:{ color:'베이지', hex:'#C0A167', dir:'남서쪽', num:'5 · 10' },
     letter:'당신은 늘 남의 그릇을 먼저 채우는 사람입니다. 그 마음이 고맙고도 안쓰러워요. 올해는 받는 연습을 해 보세요. 도와주겠다는 손을 사양하지 말고, 칭찬은 “아니에요” 하지 말고 그냥 받아 두세요. 좋은 밭도 거름이 필요합니다.'
   },
@@ -741,6 +779,9 @@ const PROFILES = {
     ],
     wealth:'기술과 현장, 영업처럼 결과가 숫자로 보이는 일에서 성과가 큽니다. 과감함이 장점이지만 투자에서는 독이 될 수 있으니, 큰돈은 한 번 더 검토하고 들어가세요. 벌어들인 돈을 지키는 쪽에 힘을 쓰면 훨씬 든든합니다.',
     year:'2026년은 병오년, 경금에게는 <strong>책임이 커지는 해</strong>입니다. 맡는 일이 늘고 그만큼 압박도 생깁니다. 시험대에 서는 해이니 몸을 아끼고, 화를 참는 연습을 하면 오히려 크게 인정받습니다.',
+    year2027:'2027년은 정미년, 경금에게는 <strong>자리가 단단해지는 해</strong>입니다. 맡은 일에 이름이 붙고 책임이 따르지만, 그만큼 실력이 공식적으로 인정받습니다. 급하게 벼르기보다 규칙을 지키며 나아가면 오래 쓸 수 있는 그릇이 됩니다.',
+    year2028:'2028년은 무신년, 경금에게는 <strong>남다른 공부로 힘을 얻는 해</strong>입니다. 익숙한 길보다 새로운 분야에 눈이 떠지고, 혼자 깊이 파고들수록 무기가 하나씩 늘어납니다. 동료와 힘을 겨루기보다 함께 만들면 그 무기가 더 크게 쓰입니다.',
+    year2029:'2029년은 기유년, 경금에게는 <strong>배움이 곁을 지켜 주는 해</strong>입니다. 좋은 스승과 든든한 울타리가 생기고, 그 안에서 마음 놓고 새 기술을 익힐 수 있습니다. 동료와 겨루기보다 함께 다지면 오래 쓸 무기가 됩니다.',
     luck:{ color:'은백색', hex:'#B9BCC0', dir:'서쪽', num:'4 · 9' },
     letter:'당신은 쉽게 속마음을 보이지 않지만, 곁에 있는 사람은 이미 알고 있습니다. 당신이 말없이 처리해 온 일들을요. 올해는 조금만 더 부드러워져도 좋습니다. 단단한 쇠도 불리면 더 좋은 그릇이 됩니다. 당신은 이미 충분히 단단합니다.'
   },
@@ -755,6 +796,9 @@ const PROFILES = {
     ],
     wealth:'브랜딩·디자인·전문직처럼 완성도가 값이 되는 일에서 빛납니다. 대충 만든 것보다 하나를 제대로 만드는 쪽이 남는 장사예요. 다만 완벽을 기다리다 시작을 미루면 기회를 놓치니, 일단 내놓고 다듬는 편이 이롭습니다.',
     year:'2026년은 병오년, 신금에게는 <strong>규칙 안에서 인정받는 해</strong>입니다. 계약과 직책, 자격처럼 울타리가 생기고 그 안에서 실력이 드러납니다. 몸이 예민해지기 쉬우니 잠과 식사를 함부로 하지 마세요.',
+    year2027:'2027년은 정미년, 신금에게는 <strong>불려서 더 빛나는 해</strong>입니다. 다소 버거운 일과 기준이 앞에 놓이지만, 그 과정을 지나면 이전보다 단단하고 값진 사람이 됩니다. 잠과 식사를 함부로 하지 말고 몸을 아끼는 것이 이 해의 가장 큰 재주입니다.',
+    year2028:'2028년은 무신년, 신금에게는 <strong>돌봄받으며 뿌리내리는 해</strong>입니다. 든든한 사람과 좋은 자리가 생겨 마음 놓고 배우고 기댈 수 있습니다. 다만 남에게 잘 보이려는 씀씀이가 늘기 쉬우니, 내 것으로 남는 것에 먼저 힘을 쓰세요.',
+    year2029:'2029년은 기유년, 신금에게는 <strong>내 기준이 빛을 발하는 해</strong>입니다. 남들이 대충 넘기는 것을 붙들고 다듬는 힘이 인정받고, 특별한 기술이 하나의 이름으로 자리 잡습니다. 혼자 깊어지되 곁에 있는 사람의 도움은 거절하지 마세요.',
     luck:{ color:'진주', hex:'#D8D2C6', dir:'서북쪽', num:'4 · 9' },
     letter:'당신의 까다로움은 사람을 밀어내는 게 아니라, 좋은 것을 지키려는 마음입니다. 그 기준 덕분에 당신 손을 거친 것들은 오래갑니다. 올해는 나에게도 그 기준을 조금 낮춰 주세요. 당신은 이미 충분히 빛나고 있습니다. 보석은 스스로를 깎지 않아도 빛납니다.'
   },
@@ -769,6 +813,9 @@ const PROFILES = {
     ],
     wealth:'유통·무역·온라인처럼 물건과 정보가 흐르는 일에서 돈이 모입니다. 한 곳에 머물기보다 흐름을 타는 쪽이 유리해요. 들어오는 돈만큼 나가는 물길도 커지기 쉬우니, 새는 곳을 한 번씩 점검하세요.',
     year:'2026년은 병오년, 임수에게는 <strong>새 수입이 열리는 해</strong>입니다. 예상하지 못한 곳에서 기회와 이익이 들어옵니다. 다만 씀씀이도 함께 커지는 해이니, 번 만큼 남겨 두는 규칙 하나를 정해 두면 좋아요.',
+    year2027:'2027년은 정미년, 임수에게는 <strong>흐름이 곳간이 되는 해</strong>입니다. 지나가던 물길에서 안정적인 수입과 자리가 생기고, 성실히 쌓은 신뢰가 계약과 기회로 돌아옵니다. 벌어들인 만큼 담아 둘 그릇을 함께 키우면 오래 든든합니다.',
+    year2028:'2028년은 무신년, 임수에게는 <strong>벼림을 지나 더 넓어지는 해</strong>입니다. 버거운 일과 엄한 기준이 물길을 막는 듯하지만, 그 벽을 넘는 과정에서 큰 그릇이 하나 더 생깁니다. 혼자 끌어안지 말고 도움을 청하면 길이 더 빨리 열립니다.',
+    year2029:'2029년은 기유년, 임수에게는 <strong>든든한 자리에 드는 해</strong>입니다. 흐르던 물길이 둑을 만나 안정되고, 맡은 자리에서 믿음과 이름을 함께 얻습니다. 큰 물을 한꺼번에 붓기보다 한 해 동안 착실히 채우면 그 자리가 오래갑니다.',
     luck:{ color:'남색', hex:'#33506B', dir:'북쪽', num:'1 · 6' },
     letter:'당신은 부딪히기보다 흘러가는 쪽을 택해 왔습니다. 그래서 유연해 보이지만, 사실은 방향을 잃지 않는 사람이에요. 올해는 흐름에만 맡기지 말고 한 번쯤 “이쪽으로 가겠다”고 정해 보세요. 강도 때로는 둑이 있어야 바다에 닿습니다.'
   },
@@ -783,9 +830,19 @@ const PROFILES = {
     ],
     wealth:'글·연구·상담·서비스처럼 마음과 머리를 쓰는 일에서 돈이 됩니다. 크게 벌기보다 오래 버티는 구조가 맞아요. 남의 사정을 봐주다 보면 정작 내 몫을 놓칠 수 있으니, 값을 매기는 일에 미안해하지 마세요.',
     year:'2026년은 병오년, 계수에게는 <strong>성실함이 보상받는 해</strong>입니다. 화려하진 않아도 꾸준히 해 온 일이 제자리를 찾습니다. 안정적인 수입이 생기니, 그 위에 오래 갈 씨앗 하나를 심어 보기 좋은 때예요.',
+    year2027:'2027년은 정미년, 계수에게는 <strong>뜻밖의 기회가 내 것이 되는 해</strong>입니다. 조용히 지켜보던 곳에서 예상하지 못한 제안과 이익이 스며들어 옵니다. 다만 남의 사정을 보다가 내 몫을 놓치지 않도록, 값을 매기는 일에 미안해하지 마세요.',
+    year2028:'2028년은 무신년, 계수에게는 <strong>안정된 자리에 드는 해</strong>입니다. 맡은 자리와 역할이 분명해지고, 조용히 쌓은 신뢰가 이름과 안정으로 돌아옵니다. 화려하지 않아도 한 해 동안 단단히 뿌리내릴 수 있으니, 지루함을 견디면 오래 갑니다.',
+    year2029:'2029년은 기유년, 계수에게는 <strong>벼림 끝에 스며드는 해</strong>입니다. 엄한 기준과 버거운 일이 앞에 놓이지만, 조용히 견디고 배운 만큼이 남의 손에 닿지 않는 내 실력이 됩니다. 남의 사정을 보느라 내 몫을 놓치지 말고, 값을 매기는 일에 미안해하지 마세요.',
     luck:{ color:'옥색', hex:'#7FA6C0', dir:'북쪽', num:'1 · 6' },
     letter:'당신은 티 내지 않아서 늘 조금 덜 인정받아 왔습니다. 하지만 당신이 뿌린 물은 어딘가에서 반드시 싹을 냅니다. 올해는 조용히 참기만 하지 말고, 해 온 일을 한 번은 말해 보세요. 이슬도 모이면 강이 됩니다.'
   }
+};
+
+const YEAR_INFO = {
+  2026: { kr:'병오', han:'丙午', badge:'올해 · 2026', sub:'올해' },
+  2027: { kr:'정미', han:'丁未', badge:'신년 운세 · 2027', sub:'내년, 정미년' },
+  2028: { kr:'무신', han:'戊申', badge:'세운 · 2028', sub:'내후년, 무신년' },
+  2029: { kr:'기유', han:'己酉', badge:'세운 · 2029', sub:'그다음 해, 기유년' }
 };
 
 const SIP_NAME = {
@@ -907,9 +964,25 @@ function resultHTML(saju, input){
     <h3 class="sub-title">돈과 일</h3>
     <p class="body-text">${p.wealth}</p></section>`;
 
-  /* 올해 */
-  h += `<section class="card reveal"><h2 class="sec-title">2026년, 병오년의 흐름</h2><p class="sec-sub">${GAN[saju.day.gi]}일간에게 비추어 본 올해</p>
-    <p class="body-text">${p.year}</p></section>`;
+  /* 세운 — 2026~2029년, 연도 탭으로 바꿔 보기 (기본은 2027년 정미년) */
+  const dayKr = GAN_KR[saju.day.gi];
+  const YEAR_ORDER = [2026, 2027, 2028, 2029];
+  const YEAR_TEXT = { 2026: p.year, 2027: p.year2027, 2028: p.year2028, 2029: p.year2029 };
+  const DEFAULT_YEAR = 2027;
+  h += `<section class="card reveal year-card" id="yearCard">
+    <span class="year-badge" id="yearBadge">${YEAR_INFO[DEFAULT_YEAR].badge}</span>
+    <h2 class="sec-title" id="yearTitle">${DEFAULT_YEAR}년, ${YEAR_INFO[DEFAULT_YEAR].kr}년의 흐름</h2>
+    <p class="sec-sub" id="yearSub">${dayKr}일간에게 비추어 본 ${YEAR_INFO[DEFAULT_YEAR].sub}</p>
+    <div class="year-tabs" role="tablist" aria-label="세운 연도 선택">`;
+  YEAR_ORDER.forEach(y => {
+    h += `<button class="year-tab" type="button" role="tab" data-y="${y}" aria-selected="${y === DEFAULT_YEAR}" aria-controls="yearPanel${y}">${y}<small>${YEAR_INFO[y].kr}</small></button>`;
+  });
+  h += `</div>`;
+  YEAR_ORDER.forEach(y => {
+    h += `<div class="year-panel" id="yearPanel${y}" data-y="${y}"${y === DEFAULT_YEAR ? '' : ' hidden'}>
+      <p class="body-text">${YEAR_TEXT[y]}</p></div>`;
+  });
+  h += `</section>`;
 
   /* 행운 */
   h += `<section class="card reveal"><h2 class="sec-title">행운의 열쇠</h2><p class="sec-sub">기분 좋게 기대 볼 작은 것들</p>
@@ -942,6 +1015,22 @@ function render(saju, input){
   root.innerHTML = resultHTML(saju, input);
   root.hidden = false;
   $('#foot').hidden = false;
+
+  /* 세운 연도 탭 */
+  const yearCard = root.querySelector('#yearCard');
+  if (yearCard){
+    const tabs = yearCard.querySelectorAll('.year-tab');
+    const showYear = (y) => {
+      const info = YEAR_INFO[y];
+      if (!info) return;
+      tabs.forEach(b => b.setAttribute('aria-selected', String(Number(b.dataset.y) === y)));
+      yearCard.querySelectorAll('.year-panel').forEach(pn => { pn.hidden = Number(pn.dataset.y) !== y; });
+      yearCard.querySelector('#yearBadge').textContent = info.badge;
+      yearCard.querySelector('#yearTitle').textContent = `${y}년, ${info.kr}년의 흐름`;
+      yearCard.querySelector('#yearSub').textContent = `${GAN_KR[saju.day.gi]}일간에게 비추어 본 ${info.sub}`;
+    };
+    tabs.forEach(b => b.addEventListener('click', () => showYear(Number(b.dataset.y))));
+  }
   const again = $('#againBtn');
   if (again) again.addEventListener('click', () => {
     root.hidden = true;
