@@ -15,6 +15,9 @@ export const SMARTSTORE_URL = "https://smartstore.naver.com/whrmafks01";
 /* 무료 사주 운세 페이지 주소 (public/saju/index.html · next.config.ts 의 rewrite 로 연결) */
 export const SAJU_PATH = "/saju";
 
+/* 추천템 모음 페이지 주소 (app/picks/page.tsx) — SNS 프로필 링크 하나로 모든 추천 상품에 닿는 페이지 */
+export const PICKS_PATH = "/picks";
+
 export type ChannelKey = "blog" | "youtube" | "instagram" | "threads" | "tiktok" | "smartstore";
 
 export type Channel = {
@@ -32,6 +35,19 @@ export type SeriesItem = {
   title: string;
   items: string[];
   href: string;
+};
+
+export type PickItem = {
+  tag: string;
+  title: string;
+  summary: string;
+  points: string[];
+  /** 구매(제휴) 링크 — 새 탭에서 열립니다. */
+  href: string;
+  ctaLabel: string;
+  /** 사용기·최저가를 정리한 블로그 글 (있으면 카드 아래 작은 링크로 표시) */
+  blogHref?: string;
+  blogLabel?: string;
 };
 
 export const siteConfig = {
@@ -55,6 +71,7 @@ export const siteConfig = {
   /* 상단 메뉴 (href 의 #이름 은 아래 섹션의 id 와 같아야 해당 위치로 이동) */
   nav: [
     { label: "꿀템 시리즈", href: "#series" },
+    { label: "추천템", href: PICKS_PATH },
     { label: "사주 운세", href: SAJU_PATH },
     { label: "공식 채널", href: "#channels" },
     { label: "소개", href: "#about" },
@@ -180,6 +197,53 @@ export const siteConfig = {
     ] satisfies SeriesItem[],
   },
 
+  /* 추천템 모음 페이지 (/picks)
+     - SNS 프로필(인스타·유튜브·틱톡) 링크 하나로 모든 추천 상품에 닿게 하는 페이지입니다.
+     - 새 추천템은 items 맨 아래에 한 덩어리씩 추가하면 카드가 하나씩 늘어납니다.
+     - 공정위·네이버 쇼핑 커넥트 대가성 문구(disclosure)는 페이지 맨 위에 그대로 보입니다. */
+  picks: {
+    eyebrow: "Recommended Picks",
+    title: "추천템 모음",
+    description:
+      "직접 써 보고 남는 물건만 골라 한곳에 모았습니다.\n사진과 사용기로 확인한 추천템을 최저가 링크와 함께 이어서 정리합니다.",
+    disclosure:
+      "이 페이지는 네이버 쇼핑 커넥트 활동의 일환으로, 판매 발생 시 일정액의 수수료를 제공받습니다.",
+    badges: ["직접 써 보고 고른 추천템", "최저가 링크 한곳에"],
+    itemsNote: "가격과 재고는 판매처 상황에 따라 달라질 수 있습니다. 링크를 누르면 새 탭에서 판매처가 열립니다.",
+    items: [
+      {
+        tag: "데스크 꿀템",
+        title: "미아크 고급 알루미늄 노트북 거치대",
+        summary:
+          "각도와 높이를 조절할 수 있는 튼튼한 알루미늄 접이식 거치대. 노트북 화면을 눈높이에 맞춰 목과 어깨의 부담을 덜어 줍니다.",
+        points: [
+          "각도·높이 조절로 내 눈높이에 맞춰 사용",
+          "튼튼한 알루미늄 접이식 — 쓰지 않을 때는 접어 보관",
+          "노트북·태블릿 모두 올려 놓을 수 있는 구조",
+        ],
+        href: "https://naver.me/G2YNMTFg",
+        ctaLabel: "최저가 확인하기",
+        blogHref: "https://blog.naver.com/geumran01/224476547759",
+        blogLabel: "사용기·최저가 글 보기",
+      },
+    ] satisfies PickItem[],
+    more: {
+      title: "새 추천템이 계속 추가됩니다",
+      description:
+        "새로 써 보고 남는 물건이 생기면 이 페이지에 차례로 올립니다.\n사용기와 최저가 소식은 네이버 블로그에 가장 먼저 올라갑니다.",
+      ctaLabel: "네이버 블로그에서 먼저 보기",
+      href: BLOG_URL,
+    },
+    together: {
+      title: "함께 보기",
+      description: "추천템 말고 금란지교의 다른 곳도 둘러보세요.",
+      links: [
+        { label: "🛒 금란지교 스마트스토어", href: SMARTSTORE_URL },
+        { label: "📝 금란지교 네이버 블로그", href: BLOG_URL },
+      ],
+    },
+  },
+
   /* 무료 사주 운세 — public/saju/index.html 페이지로 이동하는 안내 블록 */
   saju: {
     eyebrow: "Free Reading",
@@ -205,6 +269,17 @@ export const siteConfig = {
     badge: "가입 없이 · 결제 없이",
     note:
       "입력한 생년월일과 태어난 시간은 결과를 그 자리에서 계산하는 데만 쓰고, 서버로 보내거나 저장하지 않습니다.",
+  },
+
+  /* 메인 페이지의 '추천템 모음' 안내 카드 (/picks 로 이동) */
+  picksTeaser: {
+    eyebrow: "Picks Archive",
+    title: "추천템은\n한 페이지에 모았습니다",
+    description:
+      "인스타·유튜브·틱톡 프로필 링크 하나로 모든 추천템에 닿을 수 있게 정리했습니다.\n첫 번째는 미아크 알루미늄 노트북 거치대입니다.",
+    ctaLabel: "추천템 모음 보기",
+    countLabel: "추천템",
+    previewLabel: "지금 올라온 추천템",
   },
 
   /* 공식 채널 목록 (블로그가 맨 앞 · 메인) */

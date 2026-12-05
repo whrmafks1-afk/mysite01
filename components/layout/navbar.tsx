@@ -25,7 +25,7 @@ export function Navbar() {
         </Link>
 
         {/* 데스크톱 메뉴 */}
-        <nav className="hidden items-center gap-12 md:flex">
+        <nav className="hidden items-center gap-7 md:flex lg:gap-9">
           {siteConfig.nav.map((item) => (
             <a
               key={item.href}

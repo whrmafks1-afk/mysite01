@@ -11,6 +11,7 @@ export const metadata: Metadata = {
   description: siteConfig.description,
   keywords: [
     "금란지교",
+    "추천템 모음",
     "실무 꿀템",
     "온라인 셀러 꿀템",
     "추천 꿀템 TOP 3",
