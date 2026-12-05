@@ -25,7 +25,7 @@ export function Navbar() {
         </Link>
 
         {/* 데스크톱 메뉴 */}
-        <nav className="hidden items-center gap-7 md:flex lg:gap-9">
+        <nav className="hidden items-center gap-7 lg:flex lg:gap-9">
           {siteConfig.nav.map((item) => (
             <a
               key={item.href}
@@ -49,7 +49,7 @@ export function Navbar() {
         {/* 모바일 메뉴 버튼 */}
         <button
           type="button"
-          className="inline-flex size-10 items-center justify-center rounded-full md:hidden"
+          className="inline-flex size-10 items-center justify-center rounded-full lg:hidden"
           aria-label={open ? "메뉴 닫기" : "메뉴 열기"}
           onClick={() => setOpen((v) => !v)}
         >
@@ -58,7 +58,7 @@ export function Navbar() {
       </Container>
 
       {/* 모바일 메뉴 펼침 */}
-      <nav className={cn("border-t border-border/60 md:hidden", open ? "block" : "hidden")}>
+      <nav className={cn("border-t border-border/60 lg:hidden", open ? "block" : "hidden")}>
         <Container className="flex flex-col py-2">
           {siteConfig.nav.map((item) => (
             <a
