@@ -43,9 +43,9 @@ function PickCard({ item, index }: { item: PickItem; index: number }) {
             href={item.href}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex h-14 items-center justify-center gap-2 rounded-xl bg-primary px-6 text-base font-semibold text-primary-foreground shadow-lg shadow-primary/20 transition-opacity hover:opacity-90"
+            className="inline-flex h-14 items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-primary px-4 text-sm font-semibold text-primary-foreground shadow-lg shadow-primary/20 transition-opacity hover:opacity-90 sm:text-base"
           >
-            <ShoppingBag className="size-5" strokeWidth={2} />
+            <ShoppingBag className="size-4 shrink-0" strokeWidth={2} />
             {item.ctaLabel}
             <ArrowUpRight className="size-4" />
           </a>
