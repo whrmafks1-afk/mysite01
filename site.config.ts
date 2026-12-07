@@ -18,6 +18,9 @@ export const SAJU_PATH = "/saju";
 /* 추천템 모음 페이지 주소 (app/picks/page.tsx) — SNS 프로필 링크 하나로 모든 추천 상품에 닿는 페이지 */
 export const PICKS_PATH = "/picks";
 
+/* 금란지교 힐링마을 — 벚꽃과 한옥, 연못과 소원나무가 있는 3D 힐링 메타버스 (바깥 사이트, 새 탭에서 열립니다) */
+export const HEALING_VILLAGE_URL = "https://whrmafks.whrmafks1.workers.dev/";
+
 export type ChannelKey = "blog" | "youtube" | "instagram" | "threads" | "tiktok" | "smartstore";
 
 export type Channel = {
@@ -73,6 +76,7 @@ export const siteConfig = {
     { label: "꿀템 시리즈", href: "#series" },
     { label: "추천템", href: PICKS_PATH },
     { label: "사주 운세", href: SAJU_PATH },
+    { label: "힐링마을", href: HEALING_VILLAGE_URL },
     { label: "공식 채널", href: "#channels" },
     { label: "소개", href: "#about" },
   ],
@@ -269,6 +273,30 @@ export const siteConfig = {
     badge: "가입 없이 · 결제 없이",
     note:
       "입력한 생년월일과 태어난 시간은 결과를 그 자리에서 계산하는 데만 쓰고, 서버로 보내거나 저장하지 않습니다.",
+  },
+
+  /* 🌸 금란지교 힐링마을 — 벚꽃과 한옥이 있는 3D 힐링 메타버스 (새 탭에서 열립니다) */
+  healing: {
+    eyebrow: "Healing Village",
+    title: "🌸 금란지교 힐링마을",
+    description:
+      "벚꽃과 한옥, 연못과 소원나무가 어우러진 한국 전통마을을 직접 걸어 다니는 3D 힐링 메타버스입니다.\n마음을 느리게 두고 마을을 한 바퀴 산책해 보세요.",
+    spotsLabel: "마을에서 만나는 곳",
+    spots: [
+      { emoji: "🌸", name: "벚꽃 마당" },
+      { emoji: "💮", name: "연꽃 연못" },
+      { emoji: "🌉", name: "달빛 나무다리" },
+      { emoji: "🍵", name: "금란 한옥 다실" },
+      { emoji: "🎐", name: "고요 명상 정자" },
+      { emoji: "🌿", name: "라벤더 꽃밭" },
+      { emoji: "🌳", name: "천년 소원나무" },
+      { emoji: "💦", name: "은하수 폭포" },
+    ],
+    howto: "이동은 WASD·방향키 또는 조이스틱, 가까이 가서 E를 누르면 차 한 잔, 소원 걸기, 물고기 먹이 주기가 열립니다.",
+    ctaLabel: "힐링마을 산책하기",
+    badge: "가입 없이 · 무료로",
+    note:
+      "브라우저에서 바로 열리는 3D 공간입니다. 낮·노을·밤으로 시간대를 바꾸고, 한복 캐릭터를 골라 마을 산책을 시작할 수 있습니다.",
   },
 
   /* 메인 페이지의 '추천템 모음' 안내 카드 (/picks 로 이동) */

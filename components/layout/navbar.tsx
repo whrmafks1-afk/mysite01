@@ -30,6 +30,8 @@ export function Navbar() {
             <a
               key={item.href}
               href={item.href}
+              target={isExternal(item.href) ? "_blank" : undefined}
+              rel={isExternal(item.href) ? "noopener noreferrer" : undefined}
               className="text-base font-semibold text-foreground transition-colors hover:text-primary"
             >
               {item.label}
@@ -38,7 +40,7 @@ export function Navbar() {
           <a
             href={siteConfig.navButton.href}
             target={buttonExternal ? "_blank" : undefined}
-            rel={buttonExternal ? "noreferrer" : undefined}
+            rel={buttonExternal ? "noopener noreferrer" : undefined}
             className="inline-flex h-12 items-center gap-1.5 rounded-xl bg-primary px-6 text-base font-semibold text-primary-foreground transition-opacity hover:opacity-90"
           >
             {siteConfig.navButton.label}
@@ -64,16 +66,19 @@ export function Navbar() {
             <a
               key={item.href}
               href={item.href}
+              target={isExternal(item.href) ? "_blank" : undefined}
+              rel={isExternal(item.href) ? "noopener noreferrer" : undefined}
               onClick={() => setOpen(false)}
-              className="py-3 text-base font-medium text-foreground hover:text-primary"
+              className="flex items-center justify-between py-3 text-base font-medium text-foreground hover:text-primary"
             >
               {item.label}
+              {isExternal(item.href) && <ArrowUpRight className="size-4 text-muted-foreground" />}
             </a>
           ))}
           <a
             href={siteConfig.navButton.href}
             target={buttonExternal ? "_blank" : undefined}
-            rel={buttonExternal ? "noreferrer" : undefined}
+            rel={buttonExternal ? "noopener noreferrer" : undefined}
             onClick={() => setOpen(false)}
             className="mt-1 mb-2 inline-flex h-12 items-center justify-center gap-1.5 rounded-xl bg-primary px-6 text-base font-semibold text-primary-foreground"
           >
