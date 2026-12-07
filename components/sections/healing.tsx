@@ -66,7 +66,7 @@ export function Healing() {
                 {healing.spotsLabel}
               </p>
 
-              <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-3">
+              <ul className="mt-4 grid grid-cols-1 gap-x-4 gap-y-3 sm:grid-cols-2">
                 {healing.spots.map((spot) => {
                   const Icon = SPOT_ICONS[spot.key] ?? Flower2;
                   return (
