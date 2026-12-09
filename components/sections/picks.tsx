@@ -1,10 +1,27 @@
-import { ArrowLeft, ArrowUpRight, Check, Info, Laptop, ShoppingBag } from "lucide-react";
+import Image from "next/image";
+import {
+  ArrowLeft,
+  ArrowUpRight,
+  Check,
+  Droplets,
+  Flame,
+  Hand,
+  Info,
+  Laptop,
+  ShoppingBag,
+} from "lucide-react";
 
 import { siteConfig, type PickItem } from "@/site.config";
 import { Container } from "@/components/layout/container";
 
-/* 추천템 카드. 왼쪽에는 설명, 오른쪽에는 최저가 링크 버튼을 둡니다. */
+/* 상품 종류에 따라 오른쪽 박스 위쪽에 놓는 아이콘 */
+const pickIcons = { laptop: Laptop, droplets: Droplets, flame: Flame, hand: Hand };
+
+/* 추천템 카드. 왼쪽에는 설명, 오른쪽에는 상품 사진과 최저가 링크 버튼을 둡니다.
+   사진(image)이 없는 상품은 사진 칸 없이 예전과 같은 모양으로 나옵니다. */
 function PickCard({ item, index }: { item: PickItem; index: number }) {
+  const Icon = pickIcons[item.icon ?? "laptop"];
+
   return (
     <article className="overflow-hidden rounded-[2rem] border bg-card">
       <div className="grid gap-8 p-7 sm:p-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-12">
@@ -33,40 +50,73 @@ function PickCard({ item, index }: { item: PickItem; index: number }) {
           </ul>
         </div>
 
-        <div className="flex flex-col justify-center gap-4 rounded-3xl bg-secondary p-6 sm:p-8">
-          <span className="inline-flex size-12 items-center justify-center rounded-2xl bg-accent text-primary">
-            <Laptop className="size-6" strokeWidth={1.75} />
-          </span>
-          <p className="text-sm font-semibold text-foreground">네이버 쇼핑 최저가 링크</p>
-
-          <a
-            href={item.href}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex h-14 items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-primary px-4 text-sm font-semibold text-primary-foreground shadow-lg shadow-primary/20 transition-opacity hover:opacity-90 sm:text-base"
-          >
-            <ShoppingBag className="size-4 shrink-0" strokeWidth={2} />
-            {item.ctaLabel}
-            <ArrowUpRight className="size-4" />
-          </a>
-
-          {item.blogHref ? (
-            <a
-              href={item.blogHref}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center justify-center gap-1.5 text-sm font-semibold text-primary hover:underline"
-            >
-              {item.blogLabel ?? "사용기 글 보기"}
-              <ArrowUpRight className="size-4" />
-            </a>
+        <div className="flex flex-col gap-4">
+          {item.image ? (
+            <div className="overflow-hidden rounded-3xl border border-primary/10 bg-white">
+              <Image
+                src={item.image.src}
+                alt={item.image.alt}
+                width={900}
+                height={900}
+                sizes="(max-width: 1024px) 90vw, 380px"
+                className="h-auto w-full object-contain"
+              />
+            </div>
           ) : null}
 
-          <p className="text-xs leading-relaxed text-muted-foreground">
-            누르면 새 탭에서 판매처가 열립니다.
-          </p>
+          <div className="flex flex-col justify-center gap-4 rounded-3xl bg-secondary p-6 sm:p-8">
+            <span className="inline-flex size-12 items-center justify-center rounded-2xl bg-accent text-primary">
+              <Icon className="size-6" strokeWidth={1.75} />
+            </span>
+            <p className="text-sm font-semibold text-foreground">
+              {item.storeLabel ?? "네이버 쇼핑 최저가 링크"}
+            </p>
+
+            {item.price ? (
+              <div>
+                <p className="text-3xl font-bold tracking-tight text-foreground">{item.price}</p>
+                {item.priceNote ? (
+                  <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">{item.priceNote}</p>
+                ) : null}
+              </div>
+            ) : null}
+
+            <a
+              href={item.href}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex h-14 items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-primary px-4 text-sm font-semibold text-primary-foreground shadow-lg shadow-primary/20 transition-opacity hover:opacity-90 sm:text-base"
+            >
+              <ShoppingBag className="size-4 shrink-0" strokeWidth={2} />
+              {item.ctaLabel}
+              <ArrowUpRight className="size-4" />
+            </a>
+
+            {item.blogHref ? (
+              <a
+                href={item.blogHref}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center justify-center gap-1.5 text-sm font-semibold text-primary hover:underline"
+              >
+                {item.blogLabel ?? "사용기 글 보기"}
+                <ArrowUpRight className="size-4" />
+              </a>
+            ) : null}
+
+            <p className="text-xs leading-relaxed text-muted-foreground">
+              누르면 새 탭에서 판매처가 열립니다.
+            </p>
+          </div>
         </div>
       </div>
+
+      {/* 제휴 프로그램별 대가성 문구 — 카드마다 한 번 더 분명하게 적습니다. */}
+      {item.disclosure ? (
+        <p className="border-t border-border bg-secondary/40 px-7 py-4 text-xs leading-relaxed text-muted-foreground sm:px-10">
+          {item.disclosure}
+        </p>
+      ) : null}
     </article>
   );
 }
@@ -77,7 +127,7 @@ export function PicksPage() {
 
   return (
     <>
-      {/* 맨 위: 페이지 제목과 공정위·쇼핑 커넥트 대가성 문구 */}
+      {/* 맨 위: 페이지 제목과 공정위·제휴 프로그램 대가성 문구 */}
       <section className="border-b border-border bg-gradient-to-b from-secondary to-background pt-16 pb-12 sm:pt-24 sm:pb-16">
         <Container>
           <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
@@ -110,7 +160,16 @@ export function PicksPage() {
             className="mt-10 flex items-start gap-3 rounded-2xl border border-primary/25 bg-card px-5 py-4 sm:px-6"
           >
             <Info className="mt-0.5 size-5 shrink-0 text-primary" strokeWidth={2} />
-            <p className="text-sm font-medium leading-relaxed text-foreground">{picks.disclosure}</p>
+            <ul className="space-y-2 text-sm font-medium leading-relaxed text-foreground">
+              {picks.disclosures.map((item) => (
+                <li key={item.label}>
+                  <span className="mr-2 inline-flex items-center rounded-md bg-accent px-2 py-0.5 text-[11px] font-bold text-primary">
+                    {item.label}
+                  </span>
+                  {item.text}
+                </li>
+              ))}
+            </ul>
           </div>
         </Container>
       </section>

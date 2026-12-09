@@ -11,12 +11,22 @@ import { PicksPage } from "@/components/sections/picks";
    - 공개 페이지·메타태그에는 지역·규모 수식어를 쓰지 않습니다. */
 
 const description =
-  "직접 써 보고 남는 추천템을 한곳에 모았습니다. 미아크 고급 알루미늄 노트북 거치대를 시작으로 최저가 링크와 사용기를 이어서 정리합니다.";
+  "직접 써 보고 남는 추천템을 한곳에 모았습니다. Rotima 대용량 초음파 가습기 4L, 한일의료기 탄소열선 전기요, 온에이블 1+1 충전식 손난로에 미아크 노트북 거치대까지 사진·최저가 링크와 함께 정리합니다.";
 
 export const metadata: Metadata = {
   title: `추천템 모음 | ${siteConfig.name}`,
   description,
-  keywords: ["금란지교", "추천템 모음", "노트북 거치대", "최저가 링크", "네이버 쇼핑 커넥트"],
+  keywords: [
+    "금란지교",
+    "추천템 모음",
+    "가습기 추천",
+    "Rotima 가습기 4L",
+    "한일의료기 전기요",
+    "탄소열선 전기요",
+    "충전식 손난로",
+    "노트북 거치대",
+    "최저가 링크",
+  ],
   alternates: { canonical: PICKS_PATH },
   openGraph: {
     title: `추천템 모음 | ${siteConfig.name}`,

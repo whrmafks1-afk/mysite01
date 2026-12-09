@@ -21,6 +21,10 @@ export const PICKS_PATH = "/picks";
 /* 금란지교 힐링마을 — 벚꽃과 한옥, 연못과 소원나무가 있는 3D 힐링 메타버스 (바깥 사이트, 새 탭에서 열립니다) */
 export const HEALING_VILLAGE_URL = "https://whrmafks.whrmafks1.workers.dev/";
 
+/* 쿠팡 파트너스 대가성 문구 — 공정위 고지 규정 문구를 그대로 씁니다. */
+const COUPANG_PARTNERS_DISCLOSURE =
+  "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.";
+
 export type ChannelKey = "blog" | "youtube" | "instagram" | "threads" | "tiktok" | "smartstore";
 
 export type Channel = {
@@ -45,6 +49,18 @@ export type PickItem = {
   title: string;
   summary: string;
   points: string[];
+  /** 카드 오른쪽 위 상품 사진 (public 폴더 기준 경로). 없으면 사진 없이 카드가 나옵니다. */
+  image?: { src: string; alt: string };
+  /** 카드 오른쪽에 크게 보이는 가격 표기 (예: "24,900원") */
+  price?: string;
+  /** 가격 아래 작은 안내 (확인 날짜·변동 안내) */
+  priceNote?: string;
+  /** 오른쪽 박스 위쪽 제목 — 없으면 "네이버 쇼핑 최저가 링크" */
+  storeLabel?: string;
+  /** 오른쪽 박스 아이콘 — 없으면 노트북 아이콘 */
+  icon?: "laptop" | "droplets" | "flame" | "hand";
+  /** 이 카드에 함께 붙는 대가성 문구 (제휴 프로그램별로 다를 때) */
+  disclosure?: string;
   /** 구매(제휴) 링크 — 새 탭에서 열립니다. */
   href: string;
   ctaLabel: string;
@@ -210,11 +226,90 @@ export const siteConfig = {
     title: "추천템 모음",
     description:
       "직접 써 보고 남는 물건만 골라 한곳에 모았습니다.\n사진과 사용기로 확인한 추천템을 최저가 링크와 함께 이어서 정리합니다.",
-    disclosure:
-      "이 페이지는 네이버 쇼핑 커넥트 활동의 일환으로, 판매 발생 시 일정액의 수수료를 제공받습니다.",
+    /* 대가성 문구 — 제휴 프로그램마다 문구가 달라서 프로그램별로 나눠 적습니다. */
+    disclosures: [
+      {
+        label: "쿠팡 파트너스",
+        text: COUPANG_PARTNERS_DISCLOSURE,
+      },
+      {
+        label: "네이버 쇼핑 커넥트",
+        text: "이 페이지는 네이버 쇼핑 커넥트 활동의 일환으로, 판매 발생 시 일정액의 수수료를 제공받습니다.",
+      },
+    ],
     badges: ["직접 써 보고 고른 추천템", "최저가 링크 한곳에"],
     itemsNote: "가격과 재고는 판매처 상황에 따라 달라질 수 있습니다. 링크를 누르면 새 탭에서 판매처가 열립니다.",
     items: [
+      {
+        tag: "겨울 생활 가전",
+        title: "Rotima 대용량 초음파 가습기 4L",
+        summary:
+          "4L 대용량 물통에 손이 들어가는 통세척 구조라 물때 관리가 쉽습니다. 은은한 무드등이 함께 켜져 침실·아이 방에도 부담이 없습니다.",
+        points: [
+          "4L 대용량 — 물 보충 횟수를 줄여 밤새 켜 두기 좋음",
+          "손이 들어가는 통세척 구조로 안쪽까지 씻기 쉬움",
+          "은은한 무드등 + 무소음 표기로 잠자리 곁에도",
+          "무료배송·새벽 도착으로 안내되는 상품",
+        ],
+        image: {
+          src: "/picks/rotima-humidifier-4l.webp",
+          alt: "Rotima 대용량 초음파 가습기 4L 화이트 제품 사진",
+        },
+        price: "24,900원",
+        priceNote: "2026년 12월 9일 확인 · 쿠폰과 가격은 판매처 사정에 따라 달라질 수 있습니다.",
+        storeLabel: "최저가 링크",
+        icon: "droplets",
+        disclosure: COUPANG_PARTNERS_DISCLOSURE,
+        href: "https://link.coupang.com/a/jkprdZqJEG",
+        ctaLabel: "최저가 확인하기",
+      },
+      {
+        tag: "겨울 난방 가전",
+        title: "한일의료기 탄소열선 프리미엄 전기요",
+        summary:
+          "27년형 신상품으로 나온 탄소열선 전기요입니다. 침대 위에 펼쳐 쓰는 매트형으로, 더블(2인용)과 싱글(1인용) 중에 골라 주문합니다.",
+        points: [
+          "국내생산 · A/S 1년 표기",
+          "탄소열선 방식 — 매트처럼 펼쳐서 사용",
+          "더블 2인용(135 × 180cm) / 싱글 1인용(100 × 180cm)",
+          "최근 한 달 1만 명 이상 구매 표시",
+        ],
+        image: {
+          src: "/picks/hanil-electric-blanket.webp",
+          alt: "한일의료기 탄소열선 프리미엄 전기요 그레이를 침대에 펼친 제품 사진",
+        },
+        price: "35,890원",
+        priceNote:
+          "2026년 12월 9일 확인 · 더블(2인용) 기준이고 싱글(1인용)은 2,990원 저렴한 옵션으로 안내됩니다.",
+        storeLabel: "최저가 링크",
+        icon: "flame",
+        disclosure: COUPANG_PARTNERS_DISCLOSURE,
+        href: "https://link.coupang.com/a/jkqlQyMsO4",
+        ctaLabel: "최저가 확인하기",
+      },
+      {
+        tag: "겨울 필수템",
+        title: "온에이블 1+1 충전식 손난로 보조배터리 세트",
+        summary:
+          "손난로 두 개가 한 세트로 오는 1+1 구성입니다. 양면이 따뜻해지는 충전식이라 겨울 외출이나 사무실 책상에서 쓰기 좋습니다.",
+        points: [
+          "1+1 세트 — 핑크+핑크 두 개가 함께 도착",
+          "양면 발열로 손바닥 양쪽이 따뜻해짐",
+          "충전식이라 보조배터리로도 사용",
+          "C타입 충전케이블 세트 포함",
+        ],
+        image: {
+          src: "/picks/onable-hand-warmer.webp",
+          alt: "온에이블 충전식 손난로 핑크 두 개를 나란히 놓은 제품 사진",
+        },
+        price: "19,600원",
+        priceNote: "2026년 12월 9일 확인 · 핑크+핑크 1+1 세트 기준입니다.",
+        storeLabel: "최저가 링크",
+        icon: "hand",
+        disclosure: COUPANG_PARTNERS_DISCLOSURE,
+        href: "https://link.coupang.com/a/jkqV7YKjRs",
+        ctaLabel: "최저가 확인하기",
+      },
       {
         tag: "데스크 꿀템",
         title: "미아크 고급 알루미늄 노트북 거치대",
@@ -304,7 +399,7 @@ export const siteConfig = {
     eyebrow: "Picks Archive",
     title: "추천템은\n한 페이지에 모았습니다",
     description:
-      "인스타·유튜브·틱톡 프로필 링크 하나로 모든 추천템에 닿을 수 있게 정리했습니다.\n첫 번째는 미아크 알루미늄 노트북 거치대입니다.",
+      "인스타·유튜브·틱톡 프로필 링크 하나로 모든 추천템에 닿을 수 있게 정리했습니다.\n겨울 가습기부터 데스크 꿀템까지 차례로 올립니다.",
     ctaLabel: "추천템 모음 보기",
     countLabel: "추천템",
     previewLabel: "지금 올라온 추천템",
@@ -391,7 +486,7 @@ export const siteConfig = {
   footer: {
     brandLine: "금란지교 · 온라인 스토어 & 실무 꿀템 아카이브",
     disclosure:
-      "이 사이트에 걸린 상품 링크는 네이버 쇼핑 커넥트 활동의 일환으로, 링크를 통해 구매가 이루어질 경우 일정액의 수수료를 지급받을 수 있습니다.",
+      "이 사이트에 걸린 상품 링크는 쿠팡 파트너스 및 네이버 쇼핑 커넥트 활동의 일환으로, 링크를 통해 구매가 이루어질 경우 일정액의 수수료를 지급받을 수 있습니다.",
     copyright: "© GEUMRANJIGYO",
     backToTop: "맨 위로",
   },
