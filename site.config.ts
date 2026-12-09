@@ -312,6 +312,29 @@ export const siteConfig = {
       },
       {
         tag: "데스크 꿀템",
+        title: "자바탭 360도 회전 노트북 메탈 쿨링홀 태블릿 거치대",
+        summary:
+          "노트북과 태블릿을 함께 올려 쓰는 메탈 거치대입니다. 받침대가 360도로 돌아가 화면 방향을 바꾸기 쉽고, 쿨링홀 설계로 기기 아래쪽 열이 고이지 않게 했습니다.",
+        points: [
+          "받침대가 360도 회전 — 화면 방향을 돌려 쓰기 좋음",
+          "메탈 소재에 쿨링홀 설계로 열 배출을 돕는 구조",
+          "노트북·태블릿 겸용 — 한 대로 두 가지를 받침",
+          "최근 한 달 1,000명 이상 구매 표시된 상품",
+        ],
+        image: {
+          src: "/picks/jabatab-laptop-stand.webp",
+          alt: "자바탭 360도 회전 노트북 거치대에 노트북을 올려 둔 제품 사진",
+        },
+        price: "13,800원",
+        priceNote: "2026년 12월 9일 확인 · 쿠폰 및 가격은 판매처 사정에 따라 달라질 수 있습니다.",
+        storeLabel: "최저가 링크",
+        icon: "laptop",
+        disclosure: COUPANG_PARTNERS_DISCLOSURE,
+        href: "https://link.coupang.com/a/jksGkcjO9c",
+        ctaLabel: "최저가 확인하기",
+      },
+      {
+        tag: "데스크 꿀템",
         title: "미아크 고급 알루미늄 노트북 거치대",
         summary:
           "각도와 높이를 조절할 수 있는 튼튼한 알루미늄 접이식 거치대. 노트북 화면을 눈높이에 맞춰 목과 어깨의 부담을 덜어 줍니다.",

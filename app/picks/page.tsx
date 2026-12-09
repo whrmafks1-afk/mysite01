@@ -11,7 +11,7 @@ import { PicksPage } from "@/components/sections/picks";
    - 공개 페이지·메타태그에는 지역·규모 수식어를 쓰지 않습니다. */
 
 const description =
-  "직접 써 보고 남는 추천템을 한곳에 모았습니다. Rotima 대용량 초음파 가습기 4L, 한일의료기 탄소열선 전기요, 온에이블 1+1 충전식 손난로에 미아크 노트북 거치대까지 사진·최저가 링크와 함께 정리합니다.";
+  "직접 써 보고 남는 추천템을 한곳에 모았습니다. Rotima 대용량 초음파 가습기 4L, 한일의료기 탄소열선 전기요, 온에이블 1+1 충전식 손난로에 자바탭 360도 회전 노트북·태블릿 거치대와 미아크 노트북 거치대까지 사진·최저가 링크와 함께 정리합니다.";
 
 export const metadata: Metadata = {
   title: `추천템 모음 | ${siteConfig.name}`,
@@ -25,6 +25,8 @@ export const metadata: Metadata = {
     "탄소열선 전기요",
     "충전식 손난로",
     "노트북 거치대",
+    "태블릿 거치대",
+    "자바탭 거치대",
     "최저가 링크",
   ],
   alternates: { canonical: PICKS_PATH },
