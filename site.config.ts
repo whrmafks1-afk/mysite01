@@ -334,6 +334,30 @@ export const siteConfig = {
         ctaLabel: "최저가 확인하기",
       },
       {
+        tag: "겨울 침구",
+        title: "코멧 홈 양면 극세사 솔리드 차렵이불",
+        summary:
+          "양면이 모두 극세사인 겨울용 차렵이불입니다. 솜이 일체형으로 들어 있어 이불커버 없이 그대로 덮으면 되고, 가벼워서 난방을 켜 둔 겨울 실내에서도 부담이 없습니다.",
+        points: [
+          "양면 모두 극세사 — 어느 쪽을 덮어도 보들보들",
+          "솜 일체형 차렵이라 이불커버 없이 바로 덮으면 끝",
+          "슈퍼싱글 150 × 200cm / 블루 · 차콜 그레이 · 핑크",
+          "가볍게 덮기 좋아 난방하는 겨울 실내에 잘 맞는 상품",
+        ],
+        image: {
+          src: "/picks/comet-fleece-blanket.webp",
+          alt: "코멧 홈 양면 극세사 솔리드 차렵이불을 세워 놓은 제품 사진",
+        },
+        price: "2만 원대",
+        priceNote:
+          "2026년 12월 18일 확인 · 옵션(색상·사이즈)과 판매처 사정에 따라 달라질 수 있습니다.",
+        storeLabel: "최저가 링크",
+        icon: "flame",
+        disclosure: COUPANG_PARTNERS_DISCLOSURE,
+        href: "https://link.coupang.com/a/jzeZLnWrIq",
+        ctaLabel: "최저가 확인하기",
+      },
+      {
         tag: "데스크 꿀템",
         title: "미아크 고급 알루미늄 노트북 거치대",
         summary:
