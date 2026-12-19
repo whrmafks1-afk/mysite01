@@ -358,6 +358,30 @@ export const siteConfig = {
         ctaLabel: "최저가 확인하기",
       },
       {
+        tag: "겨울 방석",
+        title: "코멧 원형 메모리폼 방석 40cm (그레이)",
+        summary:
+          "겨울 식탁 의자, 앉을 때마다 차갑고 엉덩이 아프셨다면 8천 원대면 충분합니다. 지름 40cm·두께 4cm의 묵직한 메모리폼 원형 방석입니다.",
+        points: [
+          "지름 40cm · 두께 4cm, 묵직한 메모리폼이라 오래 앉아도 편함",
+          "손으로 꾹 눌러도 천천히 제 모양대로 돌아오는 복원력",
+          "지퍼형 분리 커버 — 커버만 쏙 벗겨 세탁 가능 (메모리폼 속재는 물세탁 불가)",
+          "차가운 겨울 식탁·책상 의자에 딱, 그레이 멜란지 색상",
+        ],
+        image: {
+          src: "/picks/comet-memoryfoam-cushion.webp",
+          alt: "코멧 원형 메모리폼 방석 40cm 그레이를 나무 의자에 올려 둔 제품 사진",
+        },
+        price: "8천 원대",
+        priceNote:
+          "2026년 12월 19일 확인 · 8,990원(7% 할인) 기준, 쿠폰과 가격은 판매처 사정에 따라 달라질 수 있습니다.",
+        storeLabel: "최저가 링크",
+        icon: "flame",
+        disclosure: COUPANG_PARTNERS_DISCLOSURE,
+        href: "https://link.coupang.com/a/jBsYvbigH6",
+        ctaLabel: "최저가 확인하기",
+      },
+      {
         tag: "데스크 꿀템",
         title: "미아크 고급 알루미늄 노트북 거치대",
         summary:
