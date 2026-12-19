@@ -382,6 +382,30 @@ export const siteConfig = {
         ctaLabel: "최저가 확인하기",
       },
       {
+        tag: "겨울 양말",
+        title: "이지하임 4켤레 털빠짐없는 편안한 무압박 남녀공용 수면양말 세트",
+        summary:
+          "발목을 조이지 않아 자고 있을 때도 편안한 겨울용 수면양말입니다. 4켤레 한 세트라 번갈아 신기 좋고, 7천 원대면 충분합니다.",
+        points: [
+          "발목을 조이지 않는 무압박 밴드 — 신고 자도 자국이 남지 않아 편함",
+          "4켤레 세트(아이보리·오트밀·베이지·코코아)라 매일 번갈아 신기 좋음",
+          "남녀공용 FREE — 발길이 220~265mm, 발목 길이",
+          "폴리에스터 98% + 폴리우레탄 2%의 포근한 겨울용 수면양말",
+        ],
+        image: {
+          src: "/picks/ezheim-sleep-socks.webp",
+          alt: "이지하임 무압박 수면양말 4켤레를 아이보리·오트밀·베이지·코코아 색으로 신고 있는 제품 사진",
+        },
+        price: "7천 원대",
+        priceNote:
+          "2026년 12월 20일 확인 · 7,900원(4켤레 세트) 기준, 쿠폰과 가격은 판매처 사정에 따라 달라질 수 있습니다.",
+        storeLabel: "최저가 링크",
+        icon: "flame",
+        disclosure: COUPANG_PARTNERS_DISCLOSURE,
+        href: "https://link.coupang.com/a/jBtkBpAIc8",
+        ctaLabel: "최저가 확인하기",
+      },
+      {
         tag: "데스크 꿀템",
         title: "미아크 고급 알루미늄 노트북 거치대",
         summary:
