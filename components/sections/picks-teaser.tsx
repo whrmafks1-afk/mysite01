@@ -38,19 +38,22 @@ export function PicksTeaser() {
               </p>
 
               <ul className="mt-4 divide-y divide-border">
-                {picks.items.slice(0, 3).map((item, i) => (
-                  <li key={item.href} className="flex items-start gap-3 py-3.5">
-                    <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg bg-accent text-xs font-bold text-primary">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                    <span className="min-w-0">
-                      <span className="block text-sm font-bold leading-snug tracking-tight">
-                        {item.title}
+                {[...picks.items]
+                  .sort((a, b) => a.number - b.number)
+                  .slice(0, 3)
+                  .map((item) => (
+                    <li key={item.number} className="flex items-start gap-3 py-3.5">
+                      <span className="inline-flex h-8 min-w-9 shrink-0 items-center justify-center rounded-lg bg-accent px-1.5 text-xs font-bold text-primary">
+                        {String(item.number).padStart(2, "0")}번
                       </span>
-                      <span className="mt-0.5 block text-xs text-muted-foreground">{item.tag}</span>
-                    </span>
-                  </li>
-                ))}
+                      <span className="min-w-0">
+                        <span className="block text-sm font-bold leading-snug tracking-tight">
+                          {item.title}
+                        </span>
+                        <span className="mt-0.5 block text-xs text-muted-foreground">{item.tag}</span>
+                      </span>
+                    </li>
+                  ))}
               </ul>
 
               <p className="mt-4 flex items-center gap-1.5 text-xs font-semibold text-primary">

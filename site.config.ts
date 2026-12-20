@@ -45,6 +45,10 @@ export type SeriesItem = {
 };
 
 export type PickItem = {
+  /** 고정 상품 번호 — 영상·채널에서 부르는 번호와 같습니다. 새 상품을 추가해도 기존 번호는 바뀌지 않습니다. */
+  number: number;
+  /** 번호 빠른 목록에 보이는 짧은 이름 (없으면 제목을 씁니다) */
+  shortTitle?: string;
   tag: string;
   title: string;
   summary: string;
@@ -238,9 +242,14 @@ export const siteConfig = {
       },
     ],
     badges: ["직접 써 보고 고른 추천템", "최저가 링크 한곳에"],
+    /* 번호 안내 — 영상에서 소개한 번호(01번~)와 똑같이 맞춰 보여 줍니다. */
+    numberGuide:
+      "영상에서 소개한 번호 그대로 찾아보세요. 번호를 누르면 해당 상품으로 바로 이동합니다.",
     itemsNote: "가격과 재고는 판매처 상황에 따라 달라질 수 있습니다. 링크를 누르면 새 탭에서 판매처가 열립니다.",
     items: [
       {
+        number: 1,
+        shortTitle: "로티마 가습기 4L",
         tag: "겨울 생활 가전",
         title: "Rotima 대용량 초음파 가습기 4L",
         summary:
@@ -264,6 +273,8 @@ export const siteConfig = {
         ctaLabel: "최저가 확인하기",
       },
       {
+        number: 2,
+        shortTitle: "한일의료기 전기요",
         tag: "겨울 난방 가전",
         title: "한일의료기 탄소열선 프리미엄 전기요",
         summary:
@@ -288,6 +299,8 @@ export const siteConfig = {
         ctaLabel: "최저가 확인하기",
       },
       {
+        number: 3,
+        shortTitle: "온에이블 손난로",
         tag: "겨울 필수템",
         title: "온에이블 1+1 충전식 손난로 보조배터리 세트",
         summary:
@@ -311,6 +324,8 @@ export const siteConfig = {
         ctaLabel: "최저가 확인하기",
       },
       {
+        number: 4,
+        shortTitle: "자바탭 거치대",
         tag: "데스크 꿀템",
         title: "자바탭 360도 회전 노트북 메탈 쿨링홀 태블릿 거치대",
         summary:
@@ -334,6 +349,8 @@ export const siteConfig = {
         ctaLabel: "최저가 확인하기",
       },
       {
+        number: 5,
+        shortTitle: "코멧 차렵이불",
         tag: "겨울 침구",
         title: "코멧 홈 양면 극세사 솔리드 차렵이불",
         summary:
@@ -358,6 +375,8 @@ export const siteConfig = {
         ctaLabel: "최저가 확인하기",
       },
       {
+        number: 6,
+        shortTitle: "코멧 방석",
         tag: "겨울 방석",
         title: "코멧 원형 메모리폼 방석 40cm (그레이)",
         summary:
@@ -382,6 +401,8 @@ export const siteConfig = {
         ctaLabel: "최저가 확인하기",
       },
       {
+        number: 7,
+        shortTitle: "이지하임 수면양말",
         tag: "겨울 양말",
         title: "이지하임 4켤레 털빠짐없는 편안한 무압박 남녀공용 수면양말 세트",
         summary:
@@ -406,6 +427,8 @@ export const siteConfig = {
         ctaLabel: "최저가 확인하기",
       },
       {
+        number: 8,
+        shortTitle: "미아크 거치대",
         tag: "데스크 꿀템",
         title: "미아크 고급 알루미늄 노트북 거치대",
         summary:
