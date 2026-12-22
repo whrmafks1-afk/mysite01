@@ -444,7 +444,7 @@ export const siteConfig = {
         blogLabel: "사용기·최저가 글 보기",
       },
       {
-        number: 9,
+        number: 17,
         shortTitle: "홈플래닛 스팀다리미",
         tag: "출근 준비 꿀템",
         title: "홈플래닛 핸디형 스탠드 스팀다리미 MW-801",
@@ -471,7 +471,7 @@ export const siteConfig = {
         ctaLabel: "최저가 확인하기",
       },
       {
-        number: 10,
+        number: 18,
         shortTitle: "필립스 보풀제거기",
         tag: "겨울 옷 관리",
         title: "필립스 보풀제거기 GC-026 블루",
@@ -498,7 +498,7 @@ export const siteConfig = {
         ctaLabel: "최저가 확인하기",
       },
       {
-        number: 11,
+        number: 19,
         shortTitle: "한일전기 미니 온풍기",
         tag: "겨울 난방 가전",
         title: "한일전기 PTC 미니 온풍기 HEF-101MINI (화이트)",
