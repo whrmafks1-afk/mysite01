@@ -443,6 +443,87 @@ export const siteConfig = {
         blogHref: "https://blog.naver.com/geumran01/224476547759",
         blogLabel: "사용기·최저가 글 보기",
       },
+      {
+        number: 9,
+        shortTitle: "홈플래닛 스팀다리미",
+        tag: "출근 준비 꿀템",
+        title: "홈플래닛 핸디형 스탠드 스팀다리미 MW-801",
+        summary:
+          "출근 전 구겨진 셔츠를 옷걸이에 걸고 스팀만 쏘이면 되는 핸디형 스팀다리미입니다. 15초 예열에 1500W 강력 스팀, 280ml 분리형 물통을 담았고 2만 원대면 충분합니다.",
+        points: [
+          "15초 예열 · 1500W 강력 스팀으로 바쁜 아침에 바로 사용",
+          "280ml 분리형 물통 — 셔츠 4~6장을 한 번에 다려요",
+          "다리미판 없이 옷걸이에 걸고 스팀을 쏘이면 끝",
+          "바닥에 세워 두는 스탠드형이라 거치대 없이 보관",
+          "직물·섬유 브러시 2종, 물컵, 파우치 포함",
+        ],
+        image: {
+          src: "/picks/homplanat-steam-iron-mw801.webp",
+          alt: "홈플래닛 핸디형 스탠드 스팀다리미 MW-801과 브러시·물컵·파우치 구성품 사진",
+        },
+        price: "2만 원대",
+        priceNote:
+          "2026년 12월 22일 확인 · 26,990원(54% 할인) 기준, 쿠폰과 가격은 판매처 사정에 따라 달라질 수 있습니다.",
+        storeLabel: "최저가 링크",
+        icon: "droplets",
+        disclosure: COUPANG_PARTNERS_DISCLOSURE,
+        href: "https://link.coupang.com/a/jGc1DKr1t6",
+        ctaLabel: "최저가 확인하기",
+      },
+      {
+        number: 10,
+        shortTitle: "필립스 보풀제거기",
+        tag: "겨울 옷 관리",
+        title: "필립스 보풀제거기 GC-026 블루",
+        summary:
+          "겨울 니트에 붙은 보풀을 싹 정리해 주는 필립스 보풀제거기입니다. 분당 최대 8,800회 회전하는 칼날과 3가지 구멍 크기의 제거망으로 옷감에 맞게 골라 쓸 수 있고, 1만 원대 초반이면 충분합니다.",
+        points: [
+          "분당 최대 8,800회 회전하는 칼날로 보풀을 싹 정리",
+          "보풀 제거망 구멍이 3가지 크기 — 옷감에 맞게 골라 사용",
+          "섬세한 옷감엔 높이 조절 보호캡을 끼우면 안심",
+          "AA 건전지 2개로 작동해 코드 없이 어디서나 간편",
+          "탈착식 보풀함과 청소용 브러시 포함",
+        ],
+        image: {
+          src: "/picks/philips-fabric-shaver-gc026.webp",
+          alt: "필립스 보풀제거기 GC-026 블루 제품 사진",
+        },
+        price: "1만 원대 초반",
+        priceNote:
+          "2026년 12월 22일 확인 · 최근 9,520원까지 내려간 적이 있고 가격 변동이 커서 '1만 원대 초반'으로 표기합니다.",
+        storeLabel: "최저가 링크",
+        icon: "hand",
+        disclosure: COUPANG_PARTNERS_DISCLOSURE,
+        href: "https://link.coupang.com/a/jGdaeN43Nc",
+        ctaLabel: "최저가 확인하기",
+      },
+      {
+        number: 11,
+        shortTitle: "한일전기 미니 온풍기",
+        tag: "겨울 난방 가전",
+        title: "한일전기 PTC 미니 온풍기 HEF-101MINI (화이트)",
+        summary:
+          "겨울 책상 위, 손이 시리고 발밑까지 썰렁할 때 올려 두기 좋은 미니 온풍기입니다. 500W·1,000W 2단 조절과 좌우 회전, 자동 온도조절까지 담았고 5만 원대면 충분합니다.",
+        points: [
+          "500W·1,000W 2단 조절로 바로 따뜻하게",
+          "좌우 회전 + 자동 온도조절로 넓고 포근하게",
+          "PTC 히터 방식이라 빠르게 따뜻해짐",
+          "전도 안전장치·과열 방지·안전망까지 있어 안심",
+          "책상 위에 올려두기 좋은 미니 사이즈 (160×225×110mm, 손잡이 제외)",
+        ],
+        image: {
+          src: "/picks/hanil-ptc-mini-heater-hef101.webp",
+          alt: "한일전기 PTC 미니 온풍기 HEF-101MINI 화이트 제품 사진",
+        },
+        price: "5만 원대",
+        priceNote:
+          "2026년 12월 22일 확인 · 54,900원 기준, 쿠폰과 가격은 판매처 사정에 따라 달라질 수 있습니다.",
+        storeLabel: "최저가 링크",
+        icon: "flame",
+        disclosure: COUPANG_PARTNERS_DISCLOSURE,
+        href: "https://link.coupang.com/a/jGc6pEdSTc",
+        ctaLabel: "최저가 확인하기",
+      },
     ] satisfies PickItem[],
     more: {
       title: "새 추천템이 계속 추가됩니다",
